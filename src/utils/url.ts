@@ -4,8 +4,10 @@ import {
   ClipboardCheck,
   FileSpreadsheet,
   Link2,
+  Megaphone,
   MessageSquareText,
   Radar,
+  Radio,
   ShieldAlert,
 } from 'lucide-react';
 import {AgentTool} from '../types/tools';
@@ -69,4 +71,28 @@ export function getToolIcon(iconKey: AgentTool['iconKey']) {
     default:
       return Link2;
   }
+}
+
+export type NoticeTone = 'live' | 'new' | 'updated';
+
+export function getToolNotice(tool: AgentTool): {label: string; tone: NoticeTone} | null {
+  if (tool.statusLabel === '') {
+    return null;
+  }
+  const label = (tool.statusLabel ?? 'Now Live').trim();
+  if (!label) {
+    return null;
+  }
+  const lower = label.toLowerCase();
+  if (lower.includes('new')) {
+    return {label, tone: 'new'};
+  }
+  if (lower.includes('update')) {
+    return {label, tone: 'updated'};
+  }
+  return {label, tone: 'live'};
+}
+
+export function getNoticeIcon(tone: NoticeTone) {
+  return tone === 'live' ? Radio : Megaphone;
 }

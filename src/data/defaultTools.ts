@@ -9,6 +9,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Submit and review agent quality assurance KPI evaluations and compliance audit records.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'clipboard-check',
     isDefault: true,
   },
@@ -20,6 +21,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Log and monitor shift login exceptions, downtime incidents, and attendance escalations.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'shield-alert',
     isDefault: true,
   },
@@ -31,6 +33,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Identify performance anomalies, outlier metrics, and coaching opportunities across teams.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'radar',
     isDefault: true,
   },
@@ -42,6 +45,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Browse and copy approved customer delight response templates for faster ticket handling.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'message-square-text',
     isDefault: true,
   },
@@ -53,6 +57,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Reference documented customer delight issue workflows, escalation paths, and resolution steps.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'book-open',
     isDefault: true,
   },
@@ -64,6 +69,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Review and submit QA audit rebuttals and calibration feedback in the shared tracker.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'file-spreadsheet',
     isDefault: true,
   },
@@ -75,6 +81,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     description:
       'Check shift schedules, roster allocations, and daily team attendance updates.',
     buttonLabel: 'Open Here',
+    statusLabel: 'Now Live',
     iconKey: 'calendar-days',
     isDefault: true,
   },

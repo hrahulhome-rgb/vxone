@@ -7,6 +7,7 @@ export interface AgentTool {
   category: ToolCategory;
   description: string;
   buttonLabel: string;
+  statusLabel?: string;
   iconKey:
     | 'clipboard-check'
     | 'shield-alert'

@@ -40,6 +40,7 @@ interface StoredTool {
   category: 'Audit & QA' | 'Operations' | 'Analytics' | 'Support' | 'Custom';
   description: string;
   buttonLabel: string;
+  statusLabel?: string;
   iconKey: 'link';
   isDefault: false;
 }
@@ -320,6 +321,10 @@ async function startServer() {
       typeof req.body?.buttonLabel === 'string' && req.body.buttonLabel.trim()
         ? req.body.buttonLabel.trim().slice(0, 60)
         : 'Open Here';
+    const statusLabel =
+      typeof req.body?.statusLabel === 'string'
+        ? req.body.statusLabel.trim().slice(0, 24)
+        : 'Now Live';
     const description =
       typeof req.body?.description === 'string' && req.body.description.trim()
         ? req.body.description.trim().slice(0, 400)
@@ -341,6 +346,7 @@ async function startServer() {
       category,
       description,
       buttonLabel,
+      statusLabel,
       iconKey: 'link',
       isDefault: false,
     };

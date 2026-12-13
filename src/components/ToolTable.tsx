@@ -12,7 +12,12 @@ import {AnimatePresence, LayoutGroup, motion} from 'motion/react';
 import {type DragEvent, useState} from 'react';
 import {AgentTool} from '../types/tools';
 import {REORDER_SPRING, TACTILE_EASE} from '../utils/motion';
-import {extractDomain, getToolIcon} from '../utils/url';
+import {
+  extractDomain,
+  getNoticeIcon,
+  getToolIcon,
+  getToolNotice,
+} from '../utils/url';
 
 interface ToolTableProps {
   tools: AgentTool[];
@@ -70,6 +75,7 @@ export function ToolTable({
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
               <th className="py-3.5 px-5">Tool</th>
+              <th className="py-3.5 px-4">Notice</th>
               <th className="py-3.5 px-4">Category</th>
               <th className="py-3.5 px-4">URL</th>
               <th className="py-3.5 px-4 text-right">Opens</th>
@@ -86,6 +92,14 @@ export function ToolTable({
                 const isDropTarget = dragOverId === tool.id && draggedId !== tool.id;
                 const isJustMoved = justMovedId === tool.id;
                 const orderLabel = String(index + 1).padStart(2, '0');
+                const notice = getToolNotice(tool);
+                const NoticeIcon = notice ? getNoticeIcon(notice.tone) : null;
+                const noticeTextClass =
+                  notice?.tone === 'new'
+                    ? 'text-blue-700 dark:text-blue-400'
+                    : notice?.tone === 'updated'
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : 'text-emerald-700 dark:text-emerald-400';
 
                 return (
                   <motion.tr
@@ -137,6 +151,18 @@ export function ToolTable({
                           {tool.name}
                         </span>
                       </div>
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {notice && NoticeIcon ? (
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold ${noticeTextClass}`}
+                        >
+                          <NoticeIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{notice.label}</span>
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-400">—</span>
+                      )}
                     </td>
                     <td className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
                       {tool.category}

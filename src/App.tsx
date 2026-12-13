@@ -34,7 +34,7 @@ import {
   ViewLayout,
 } from './types/tools';
 import {REORDER_SPRING, TACTILE_EASE} from './utils/motion';
-import {getToolIcon} from './utils/url';
+import {getNoticeIcon, getToolIcon, getToolNotice} from './utils/url';
 
 const STORAGE_KEYS = {
   PINNED_IDS: 'vertex_agent_hub_pinned_ids_v1',
@@ -720,6 +720,14 @@ export default function App() {
                           dragOverToolId === tool.id && draggedToolId !== tool.id;
                         const isJustMoved = justMovedId === tool.id;
                         const orderLabel = String(index + 1).padStart(2, '0');
+                        const notice = getToolNotice(tool);
+                        const NoticeIcon = notice ? getNoticeIcon(notice.tone) : null;
+                        const noticeToneClass =
+                          notice?.tone === 'new'
+                            ? 'text-sky-200'
+                            : notice?.tone === 'updated'
+                              ? 'text-amber-200'
+                              : 'text-emerald-200';
                         return (
                           <motion.div
                             key={tool.id}
@@ -747,7 +755,7 @@ export default function App() {
                               onDragOver={(e) => handleDragOverTool(e, tool.id)}
                               onDrop={() => handleDropTool(tool.id)}
                               onDragEnd={handleDragEndTool}
-                              className={`min-w-0 flex items-center gap-1.5 rounded-lg transition-transform duration-150 ${
+                              className={`min-w-0 flex items-stretch gap-1.5 rounded-lg transition-transform duration-150 ${
                                 isDragging ? 'scale-[0.97]' : ''
                               } ${
                                 isDropTarget && !isDragging
@@ -768,7 +776,7 @@ export default function App() {
                                     disabled={index === 0}
                                     onClick={() => handleMoveTool(tool.id, 'earlier')}
                                     aria-label={`Move ${tool.name} earlier`}
-                                    className="h-10 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
+                                    className="w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
                                   >
                                     <ChevronLeft className="h-4 w-4" />
                                   </motion.button>
@@ -781,34 +789,56 @@ export default function App() {
                                 whileTap={isDragging ? undefined : {scale: 0.985}}
                                 transition={{duration: 0.16, ease: TACTILE_EASE}}
                                 onClick={() => handleOpenEmbedded(tool)}
-                                className={`group min-w-0 flex-1 inline-flex items-center justify-between gap-2.5 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                                className={`group min-w-0 flex-1 flex flex-col items-stretch overflow-hidden rounded-lg text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                                   isDragging
                                     ? 'border-2 border-dashed border-blue-500/80 dark:border-blue-400/70 bg-blue-50/80 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
                                     : 'text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 shadow-xs hover:shadow-sm'
                                 }`}
                               >
-                                <span className="flex items-center gap-2 min-w-0">
-                                  <GripVertical
-                                    className={`h-3.5 w-3.5 shrink-0 cursor-grab active:cursor-grabbing transition-transform duration-150 group-hover:scale-110 ${
-                                      isDragging ? 'opacity-80' : 'opacity-60 group-hover:opacity-100'
+                                {notice && NoticeIcon && (
+                                  <span
+                                    className={`w-full px-3.5 py-1 text-[11px] font-semibold tracking-wide flex items-center justify-between gap-2 border-b ${
+                                      isDragging
+                                        ? 'bg-blue-100/70 dark:bg-blue-900/40 border-blue-300/60 dark:border-blue-700/60 text-blue-700 dark:text-blue-300'
+                                        : `bg-blue-900/90 dark:bg-blue-800/95 border-blue-600/40 ${noticeToneClass}`
                                     }`}
-                                    aria-hidden="true"
-                                  />
-                                  {isArranging && (
-                                    <span
-                                      className={`font-mono text-xs tabular-nums shrink-0 ${
-                                        isDragging
-                                          ? 'text-blue-600 dark:text-blue-300'
-                                          : 'text-blue-100/90'
-                                      }`}
-                                    >
-                                      {orderLabel}
+                                  >
+                                    <span className="flex items-center gap-1.5 min-w-0">
+                                      <NoticeIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                      <span className="truncate">{notice.label}</span>
                                     </span>
-                                  )}
-                                  <Icon className="h-4 w-4 shrink-0" />
-                                  <span className="truncate">{tool.name}</span>
+                                    {isArranging && (
+                                      <span className="font-mono tabular-nums shrink-0 opacity-85">
+                                        {orderLabel}
+                                      </span>
+                                    )}
+                                  </span>
+                                )}
+
+                                <span className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-sm font-medium">
+                                  <span className="flex items-center gap-2 min-w-0">
+                                    <GripVertical
+                                      className={`h-3.5 w-3.5 shrink-0 cursor-grab active:cursor-grabbing transition-transform duration-150 group-hover:scale-110 ${
+                                        isDragging ? 'opacity-80' : 'opacity-60 group-hover:opacity-100'
+                                      }`}
+                                      aria-hidden="true"
+                                    />
+                                    {isArranging && !notice && (
+                                      <span
+                                        className={`font-mono text-xs tabular-nums shrink-0 ${
+                                          isDragging
+                                            ? 'text-blue-600 dark:text-blue-300'
+                                            : 'text-blue-100/90'
+                                        }`}
+                                      >
+                                        {orderLabel}
+                                      </span>
+                                    )}
+                                    <Icon className="h-4 w-4 shrink-0" />
+                                    <span className="truncate">{tool.name}</span>
+                                  </span>
+                                  <Monitor className="h-3.5 w-3.5 shrink-0 opacity-85" />
                                 </span>
-                                <Monitor className="h-3.5 w-3.5 shrink-0 opacity-85" />
                               </motion.button>
 
                               <AnimatePresence initial={false}>
@@ -826,7 +856,7 @@ export default function App() {
                                     disabled={index === orderedTools.length - 1}
                                     onClick={() => handleMoveTool(tool.id, 'later')}
                                     aria-label={`Move ${tool.name} later`}
-                                    className="h-10 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
+                                    className="w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
                                   >
                                     <ChevronRight className="h-4 w-4" />
                                   </motion.button>

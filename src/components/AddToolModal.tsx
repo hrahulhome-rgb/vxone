@@ -8,6 +8,7 @@ export interface NewToolPayload {
   url: string;
   category: ToolCategory;
   buttonLabel: string;
+  statusLabel: string;
   description: string;
 }
 
@@ -17,12 +18,14 @@ interface AddToolModalProps {
 }
 
 const CATEGORIES: ToolCategory[] = ['Audit & QA', 'Operations', 'Analytics', 'Support', 'Custom'];
+const NOTICE_OPTIONS = ['Now Live', 'New', 'Live', 'Updated', 'None'] as const;
 
 export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
   const [category, setCategory] = useState<ToolCategory>('Custom');
   const [buttonLabel, setButtonLabel] = useState('');
+  const [statusLabel, setStatusLabel] = useState<string>('Now Live');
   const [description, setDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +51,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
         url: validUrl,
         category,
         buttonLabel: buttonLabel.trim() || 'Open Here',
+        statusLabel: statusLabel === 'None' ? '' : statusLabel,
         description:
           description.trim() ||
           `Direct access link to ${cleanName} for daily agent operations.`,
@@ -174,6 +178,27 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
                 className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="tool-status-label"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            >
+              Launcher Notification Header
+            </label>
+            <select
+              id="tool-status-label"
+              value={statusLabel}
+              onChange={(e) => setStatusLabel(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              {NOTICE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
