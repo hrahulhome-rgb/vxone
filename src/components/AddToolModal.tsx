@@ -65,16 +65,16 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-tool-title"
     >
-      <div className="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-lg bg-[#FBFDFF] dark:bg-[#111B2E] border border-[#DFE6F2] dark:border-[#1D2B46] rounded-xl overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DFE6F2] dark:border-[#1D2B46]">
           <h2
             id="add-tool-title"
-            className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100"
+            className="font-display text-lg font-semibold text-[#172033] dark:text-[#EFF4FC]"
           >
             Add Agent Link
           </h2>
@@ -82,7 +82,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-2 -mr-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="p-2 -mr-2 text-slate-500 hover:text-vertex-700 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -115,7 +115,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
                 setError(null);
               }}
               placeholder="e.g. Shift Schedule Portal"
-              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
             />
           </div>
 
@@ -136,7 +136,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
                 setError(null);
               }}
               placeholder="https://example.netlify.app"
-              className="w-full px-3.5 py-2.5 text-sm font-mono bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm font-mono bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
             />
           </div>
 
@@ -152,7 +152,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
                 id="tool-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ToolCategory)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -175,7 +175,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
                 value={buttonLabel}
                 onChange={(e) => setButtonLabel(e.target.value)}
                 placeholder="Open Here"
-                className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
               id="tool-status-label"
               value={statusLabel}
               onChange={(e) => setStatusLabel(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
             >
               {NOTICE_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -214,7 +214,7 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Brief note explaining when agents should use this link."
-              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0B1220] text-[#172033] dark:text-[#EFF4FC] border border-[#D4DCEB] dark:border-[#243658] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
             />
           </div>
 
@@ -222,14 +222,14 @@ export function AddToolModal({onClose, onAdd}: AddToolModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#192846] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-sm font-medium text-white bg-vertex-700 hover:bg-vertex-800 disabled:opacity-60 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {isSubmitting ? 'Saving...' : 'Save Link'}
             </button>

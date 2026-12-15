@@ -61,8 +61,8 @@ export function Sidebar({
   ];
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
-      <div className="flex min-h-16 shrink-0 items-center justify-between gap-2 px-5 py-3 border-b border-slate-200 dark:border-slate-800">
+    <div className="flex h-full flex-col bg-[#F9FBFE] dark:bg-[#0E1728] border-r border-[#DFE6F2] dark:border-[#1D2B46]">
+      <div className="flex min-h-16 shrink-0 items-center justify-between gap-2 px-5 py-3 border-b border-[#DFE6F2] dark:border-[#1D2B46]">
         <button
           type="button"
           onClick={() => {
@@ -70,7 +70,7 @@ export function Sidebar({
             onCloseMobile();
           }}
           aria-label="Vertex One - Your One Stop Tool Launcher"
-          className="flex items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded"
+          className="flex items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vertex-700 rounded"
         >
           <img
             src="./assets/aistudio/vertex-one-horizontal_9d9b7fae.png"
@@ -84,7 +84,7 @@ export function Sidebar({
             onClick={onHideDesktop}
             aria-label="Hide sidebar"
             title="Hide sidebar"
-            className="hidden lg:flex h-8 w-8 items-center justify-center -mr-1 text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="hidden lg:flex h-8 w-8 items-center justify-center -mr-1 text-slate-500 hover:text-vertex-700 hover:bg-vertex-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-[#192744] rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <PanelLeftClose className="h-4 w-4" />
           </button>
@@ -92,7 +92,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation"
-            className="lg:hidden p-2 -mr-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="lg:hidden p-2 -mr-2 text-slate-500 hover:text-vertex-700 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -112,10 +112,10 @@ export function Sidebar({
                   onSelectSection(item.id);
                   onCloseMobile();
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700 ${
                   isActive
-                    ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
+                    ? 'bg-vertex-100 text-vertex-700 dark:bg-[#192846] dark:text-[#E2EBFC]'
+                    : 'text-slate-600 hover:bg-vertex-50 hover:text-vertex-700 dark:text-slate-400 dark:hover:bg-[#142038] dark:hover:text-slate-100'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
@@ -130,12 +130,12 @@ export function Sidebar({
           })}
         </nav>
 
-        <div className="px-4 pt-3 pb-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="px-4 pt-3 pb-4 border-t border-[#DFE6F2] dark:border-[#1D2B46]">
           <button
             type="button"
             onClick={() => setQuickLaunchOpen((prev) => !prev)}
             aria-expanded={quickLaunchOpen}
-            className="w-full flex items-center justify-between px-3 py-1.5 mb-1 text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="w-full flex items-center justify-between px-3 py-1.5 mb-1 text-xs font-medium text-slate-500 hover:text-vertex-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <span>Quick Launch</span>
             {quickLaunchOpen ? (
@@ -163,18 +163,18 @@ export function Sidebar({
                           onOpenTool(tool);
                           onCloseMobile();
                         }}
-                        className={`w-full group flex items-center justify-between gap-2 px-3 py-2 text-sm rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                        className={`w-full group flex items-center justify-between gap-2 px-3 py-2 text-sm rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700 ${
                           isOpen
-                            ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 font-medium'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-blue-700 dark:hover:text-blue-400'
+                            ? 'bg-vertex-100 text-vertex-700 dark:bg-[#192846] dark:text-[#9EB8F5] font-medium'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-vertex-50 dark:hover:bg-[#142038] hover:text-vertex-700 dark:hover:text-[#B3C8F7]'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <ToolIcon
                             className={`h-4 w-4 shrink-0 transition-colors ${
                               isOpen
-                                ? 'text-blue-700 dark:text-blue-400'
-                                : 'text-slate-400 group-hover:text-blue-700 dark:group-hover:text-blue-400'
+                                ? 'text-vertex-700 dark:text-[#9EB8F5]'
+                                : 'text-slate-400 group-hover:text-vertex-700 dark:group-hover:text-[#B3C8F7]'
                             }`}
                           />
                           <span className="truncate">{tool.name}</span>
@@ -190,18 +190,18 @@ export function Sidebar({
         </div>
       </div>
 
-      <div className="shrink-0 p-4 border-t border-slate-200 dark:border-slate-800">
+      <div className="shrink-0 p-4 border-t border-[#DFE6F2] dark:border-[#1D2B46]">
         <div
-          className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg"
+          className="grid grid-cols-2 gap-1 p-1 bg-[#EBF0F8] dark:bg-[#15223B] rounded-lg"
           role="group"
           aria-label="Theme appearance"
         >
           <button
             type="button"
             onClick={() => onToggleTheme(false)}
-            className={`flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+            className={`flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700 ${
               !isDark
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'bg-white text-vertex-700 shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -211,10 +211,10 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => onToggleTheme(true)}
-            className={`flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+            className={`flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700 ${
               isDark
-                ? 'bg-slate-700 text-slate-100 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#243760] text-[#EFF4FC] shadow-xs'
+                : 'text-slate-600 hover:text-vertex-700'
             }`}
           >
             <Moon className="h-3.5 w-3.5 shrink-0" />
@@ -236,7 +236,7 @@ export function Sidebar({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/50 transition-opacity"
+            className="fixed inset-0 bg-[#0B1220]/55 transition-opacity"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

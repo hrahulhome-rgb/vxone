@@ -55,17 +55,17 @@ export function EmbeddedWorkspace({
     <div
       className={
         visible
-          ? 'flex-1 flex flex-col w-full h-screen min-h-0 bg-white dark:bg-slate-900 overflow-hidden'
+          ? 'flex-1 flex flex-col w-full h-screen min-h-0 bg-[#FBFDFF] dark:bg-[#0E1728] overflow-hidden'
           : 'hidden'
       }
     >
-      <header className="shrink-0 h-12 flex items-center justify-between gap-2.5 px-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <header className="shrink-0 h-12 flex items-center justify-between gap-2.5 px-3 border-b border-[#DFE6F2] dark:border-[#1D2B46] bg-[#F9FBFE] dark:bg-[#0E1728]">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="lg:hidden h-8 w-8 flex items-center justify-center text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 rounded-lg transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="lg:hidden h-8 w-8 flex items-center justify-center text-slate-600 hover:text-vertex-700 dark:text-slate-300 dark:hover:text-slate-100 rounded-lg transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -76,7 +76,7 @@ export function EmbeddedWorkspace({
               onClick={onShowSidebar}
               aria-label="Show sidebar"
               title="Show sidebar"
-              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
             >
               <PanelLeftOpen className="h-3.5 w-3.5 shrink-0" />
               <span>Sidebar</span>
@@ -86,7 +86,7 @@ export function EmbeddedWorkspace({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-[#FBFDFF] dark:bg-[#15223B] border border-[#D8E1EF] dark:border-[#243658] hover:bg-vertex-100 dark:hover:bg-[#1D2E4E] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Hub</span>
@@ -94,7 +94,7 @@ export function EmbeddedWorkspace({
 
           <nav
             aria-label="Open tools switcher"
-            className="flex-1 min-w-0 flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-x-auto"
+            className="flex-1 min-w-0 flex items-center gap-1 p-1 bg-[#EBF0F8] dark:bg-[#15223B] rounded-lg overflow-x-auto"
           >
             {allTools.map((item) => {
               const active = item.id === activeTool.id;
@@ -104,12 +104,12 @@ export function EmbeddedWorkspace({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectTool(item)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700 ${
                     active
-                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-[#23376B] text-white dark:bg-[#324E96] dark:text-white shadow-xs'
                       : hasSession
-                        ? 'text-blue-700 dark:text-blue-400 hover:bg-white/60 dark:hover:bg-slate-700/60'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        ? 'text-vertex-700 dark:text-[#9EB8F5] hover:bg-white/70 dark:hover:bg-[#1D2E4E]'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-vertex-700 dark:hover:text-slate-200'
                   }`}
                 >
                   {item.name}
@@ -131,14 +131,14 @@ export function EmbeddedWorkspace({
             onClick={handleReloadActive}
             aria-label="Reload active tool"
             title="Reload current tool"
-            className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="h-8 w-8 flex items-center justify-center rounded-lg text-vertex-700 dark:text-slate-300 bg-[#FBFDFF] dark:bg-[#15223B] border border-[#D8E1EF] dark:border-[#243658] hover:bg-vertex-100 dark:hover:bg-[#1D2E4E] transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700"
           >
             <RotateCw className="h-3.5 w-3.5" />
           </button>
         </div>
       </header>
 
-      <div className="relative flex-1 w-full min-h-0 bg-white dark:bg-slate-950">
+      <div className="relative flex-1 w-full min-h-0 bg-white dark:bg-[#0B1220]">
         {openedTools.map((openedTool) => {
           const isCurrent = openedTool.id === activeTool.id;
           const reloadCount = frameKeys[openedTool.id] || 0;

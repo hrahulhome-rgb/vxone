@@ -519,7 +519,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div id="top" className="min-h-screen flex bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div id="top" className="min-h-screen flex bg-[#F3F6FA] text-[#172033] dark:bg-[#0B1220] dark:text-[#E6ECF7]">
       <Sidebar
         tools={orderedTools}
         pinnedCount={pinnedIds.filter((id) => orderedTools.some((t) => t.id === id)).length}
@@ -541,13 +541,13 @@ export default function App() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {!isEmbeddedVisible && (
-          <header className="sticky top-0 z-30 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 flex items-center justify-between gap-4">
+          <header className="sticky top-0 z-30 h-16 bg-[#F9FBFE]/95 dark:bg-[#0E1728]/95 backdrop-blur-sm border-b border-[#DFE6F2] dark:border-[#1D2B46] px-4 sm:px-8 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 rounded-lg focus-visible:outline-2 focus-visible:outline-blue-600"
+                className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-vertex-700 dark:text-slate-300 dark:hover:text-slate-100 rounded-lg focus-visible:outline-2 focus-visible:outline-vertex-700"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -558,7 +558,7 @@ export default function App() {
                   onClick={() => setSidebarHidden(false)}
                   aria-label="Show sidebar"
                   title="Show sidebar"
-                  className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+                  className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
                 >
                   <PanelLeftOpen className="h-4 w-4 shrink-0" />
                   <span>Sidebar</span>
@@ -579,7 +579,7 @@ export default function App() {
                   </span>
                 )}
                 <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
-                <span className="font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
+                <span className="font-medium text-[#172033] dark:text-[#EFF4FC] whitespace-nowrap shrink-0">
                   {breadcrumbLabel}
                 </span>
               </nav>
@@ -591,7 +591,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setIsAddModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-vertex-700 hover:bg-vertex-800 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vertex-700"
                   >
                     <Plus className="h-4 w-4 shrink-0" />
                     <span>Add Link</span>
@@ -600,7 +600,7 @@ export default function App() {
                     type="button"
                     onClick={() => setAdminToken(null)}
                     title={`Signed in as ${adminEmail}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
                   >
                     <LogOut className="h-3.5 w-3.5 shrink-0" />
                     <span>Sign Out</span>
@@ -610,7 +610,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsLoginModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
                 >
                   <Lock className="h-3.5 w-3.5 shrink-0" />
                   <span>Admin Login</span>
@@ -645,8 +645,22 @@ export default function App() {
 
           {!isEmbeddedVisible && (
             <div className="space-y-8">
-              <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8">
-                <div className="max-w-3xl">
+              <section className="relative overflow-hidden bg-gradient-to-br from-[#FBFDFF] via-[#F7F9FD] to-[#EBF0F8] dark:from-[#121D34] dark:via-[#10192D] dark:to-[#0C1425] border border-[#DCE4F1] dark:border-[#1E2E4D] rounded-xl p-6 sm:p-8">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 140"
+                  className="pointer-events-none hidden md:block absolute -top-4 right-4 h-36 w-56 text-vertex-700 dark:text-[#7FA0E6] opacity-[0.055] dark:opacity-[0.08]"
+                  fill="currentColor"
+                >
+                  <polygon points="10,78 46,72 72,114 54,132" />
+                  <polygon points="48,94 84,84 110,122 86,134" />
+                  <polygon points="88,76 130,66 150,94 114,106" />
+                  <polygon points="122,52 166,42 184,66 146,78" />
+                  <polygon points="154,30 198,20 212,38 176,48" />
+                  <polygon points="184,12 216,4 220,16 198,24" />
+                </svg>
+
+                <div className="relative max-w-3xl">
                   <h1 className="sr-only">Vertex One - Your One Stop Tool Launcher</h1>
                   <img
                     src="./assets/aistudio/vertex-one-horizontal_9d9b7fae.png"
@@ -658,7 +672,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                <div className="relative mt-6 pt-6 border-t border-[#DCE4F1]/80 dark:border-[#1E2E4D]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                       Direct Launch Buttons
@@ -675,7 +689,7 @@ export default function App() {
                             transition={{duration: 0.16, ease: TACTILE_EASE}}
                             whileTap={{scale: 0.95}}
                             onClick={() => setToolOrder([])}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#192846] rounded-md transition-colors whitespace-nowrap shrink-0"
                           >
                             <RotateCcw className="h-3 w-3" />
                             <span>Reset Order</span>
@@ -689,8 +703,8 @@ export default function App() {
                         aria-pressed={isArranging}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                           isArranging
-                            ? 'bg-blue-700 text-white dark:bg-blue-600'
-                            : 'text-slate-600 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'
+                            ? 'bg-vertex-700 text-white dark:bg-[#324E96]'
+                            : 'text-vertex-700 dark:text-slate-300 bg-vertex-100/90 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154]'
                         }`}
                       >
                         <motion.span
@@ -713,7 +727,7 @@ export default function App() {
                         animate={{opacity: 1, y: 0}}
                         exit={{opacity: 0, y: -6}}
                         transition={{duration: 0.2, ease: TACTILE_EASE}}
-                        className="mb-3.5 px-3.5 py-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 text-xs text-blue-800 dark:text-blue-200 flex items-center gap-2"
+                        className="mb-3.5 px-3.5 py-2 rounded-lg bg-vertex-100/80 dark:bg-[#17243F]/80 text-xs text-vertex-800 dark:text-[#C4D6FA] flex items-center gap-2"
                       >
                         <GripVertical className="h-3.5 w-3.5 shrink-0 opacity-75" />
                         <span>
@@ -724,7 +738,7 @@ export default function App() {
                   </AnimatePresence>
 
                   <LayoutGroup id="direct-launch-grid">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-3 gap-y-4 pt-1">
                       {orderedTools.map((tool, index) => {
                         const Icon = getToolIcon(tool.iconKey);
                         const isDragging = draggedToolId === tool.id;
@@ -734,12 +748,12 @@ export default function App() {
                         const orderLabel = String(index + 1).padStart(2, '0');
                         const notice = getToolNotice(tool);
                         const NoticeIcon = notice ? getNoticeIcon(notice.tone) : null;
-                        const noticeToneClass =
+                        const flagBgClass =
                           notice?.tone === 'new'
-                            ? 'text-sky-200'
+                            ? 'bg-vertex-600 dark:bg-[#3A60BA]'
                             : notice?.tone === 'updated'
-                              ? 'text-amber-200'
-                              : 'text-emerald-200';
+                              ? 'bg-amber-700 dark:bg-amber-600'
+                              : 'bg-teal-700 dark:bg-teal-600';
                         return (
                           <motion.div
                             key={tool.id}
@@ -756,7 +770,7 @@ export default function App() {
                                   animate={{opacity: 0, scale: 1.03}}
                                   exit={{opacity: 0}}
                                   transition={{duration: 0.55, ease: TACTILE_EASE}}
-                                  className="pointer-events-none absolute inset-0 rounded-lg ring-2 ring-blue-500 dark:ring-blue-400 z-10"
+                                  className="pointer-events-none absolute inset-0 rounded-lg ring-2 ring-vertex-700 dark:ring-[#7FA0E6] z-10"
                                 />
                               )}
                             </AnimatePresence>
@@ -767,11 +781,11 @@ export default function App() {
                               onDragOver={(e) => handleDragOverTool(e, tool.id)}
                               onDrop={() => handleDropTool(tool.id)}
                               onDragEnd={handleDragEndTool}
-                              className={`min-w-0 flex items-stretch gap-1.5 rounded-lg transition-transform duration-150 ${
+                              className={`min-w-0 flex items-center gap-1.5 rounded-lg transition-transform duration-150 ${
                                 isDragging ? 'scale-[0.97]' : ''
                               } ${
                                 isDropTarget && !isDragging
-                                  ? 'ring-2 ring-blue-500/70 ring-offset-1 dark:ring-offset-slate-900'
+                                  ? 'ring-2 ring-vertex-600/70 ring-offset-1 dark:ring-offset-[#10192D]'
                                   : ''
                               }`}
                             >
@@ -788,7 +802,7 @@ export default function App() {
                                     disabled={index === 0}
                                     onClick={() => handleMoveTool(tool.id, 'earlier')}
                                     aria-label={`Move ${tool.name} earlier`}
-                                    className="w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
+                                    className="h-10 w-8 flex items-center justify-center rounded-lg border border-[#D8E1EF] dark:border-[#243658] bg-[#FBFDFF] dark:bg-[#15223B] text-vertex-700 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#1D2E4E] disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
                                   >
                                     <ChevronLeft className="h-4 w-4" />
                                   </motion.button>
@@ -801,56 +815,45 @@ export default function App() {
                                 whileTap={isDragging ? undefined : {scale: 0.985}}
                                 transition={{duration: 0.16, ease: TACTILE_EASE}}
                                 onClick={() => handleOpenEmbedded(tool)}
-                                className={`group min-w-0 flex-1 flex flex-col items-stretch overflow-hidden rounded-lg text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                                className={`group relative min-w-0 flex-1 inline-flex items-center justify-between gap-2.5 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vertex-700 ${
                                   isDragging
-                                    ? 'border-2 border-dashed border-blue-500/80 dark:border-blue-400/70 bg-blue-50/80 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
-                                    : 'text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 shadow-xs hover:shadow-sm'
+                                    ? 'border-2 border-dashed border-vertex-500 dark:border-[#6C8EDB] bg-vertex-100/80 dark:bg-[#16233F]/60 text-vertex-700 dark:text-[#9EB8F5]'
+                                    : 'text-white bg-vertex-700 hover:bg-vertex-800 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-sm'
                                 }`}
                               >
                                 {notice && NoticeIcon && (
                                   <span
-                                    className={`w-full px-3.5 py-1 text-[11px] font-semibold tracking-wide flex items-center justify-between gap-2 border-b ${
-                                      isDragging
-                                        ? 'bg-blue-100/70 dark:bg-blue-900/40 border-blue-300/60 dark:border-blue-700/60 text-blue-700 dark:text-blue-300'
-                                        : `bg-blue-900/90 dark:bg-blue-800/95 border-blue-600/40 ${noticeToneClass}`
+                                    className={`flag-pennant pointer-events-none absolute -top-2 right-2.5 inline-flex items-center gap-1 pl-2 pr-3 py-[3px] text-[10px] font-bold leading-none tracking-wide text-white rounded-l-[3px] shadow-xs transition-opacity ${
+                                      isDragging ? 'opacity-45 bg-slate-500' : flagBgClass
                                     }`}
                                   >
-                                    <span className="flex items-center gap-1.5 min-w-0">
-                                      <NoticeIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                      <span className="truncate">{notice.label}</span>
-                                    </span>
-                                    {isArranging && (
-                                      <span className="font-mono tabular-nums shrink-0 opacity-85">
-                                        {orderLabel}
-                                      </span>
-                                    )}
+                                    <NoticeIcon className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                                    <span>{notice.label}</span>
                                   </span>
                                 )}
 
-                                <span className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-sm font-medium">
-                                  <span className="flex items-center gap-2 min-w-0">
-                                    <GripVertical
-                                      className={`h-3.5 w-3.5 shrink-0 cursor-grab active:cursor-grabbing transition-transform duration-150 group-hover:scale-110 ${
-                                        isDragging ? 'opacity-80' : 'opacity-60 group-hover:opacity-100'
+                                <span className="flex items-center gap-2 min-w-0">
+                                  <GripVertical
+                                    className={`h-3.5 w-3.5 shrink-0 cursor-grab active:cursor-grabbing transition-transform duration-150 group-hover:scale-110 ${
+                                      isDragging ? 'opacity-80' : 'opacity-60 group-hover:opacity-100'
+                                    }`}
+                                    aria-hidden="true"
+                                  />
+                                  {isArranging && (
+                                    <span
+                                      className={`font-mono text-xs tabular-nums shrink-0 ${
+                                        isDragging
+                                          ? 'text-vertex-700 dark:text-[#9EB8F5]'
+                                          : 'text-vertex-200'
                                       }`}
-                                      aria-hidden="true"
-                                    />
-                                    {isArranging && !notice && (
-                                      <span
-                                        className={`font-mono text-xs tabular-nums shrink-0 ${
-                                          isDragging
-                                            ? 'text-blue-600 dark:text-blue-300'
-                                            : 'text-blue-100/90'
-                                        }`}
-                                      >
-                                        {orderLabel}
-                                      </span>
-                                    )}
-                                    <Icon className="h-4 w-4 shrink-0" />
-                                    <span className="truncate">{tool.name}</span>
-                                  </span>
-                                  <Monitor className="h-3.5 w-3.5 shrink-0 opacity-85" />
+                                    >
+                                      {orderLabel}
+                                    </span>
+                                  )}
+                                  <Icon className="h-4 w-4 shrink-0" />
+                                  <span className="truncate">{tool.name}</span>
                                 </span>
+                                <Monitor className="h-3.5 w-3.5 shrink-0 opacity-85" />
                               </motion.button>
 
                               <AnimatePresence initial={false}>
@@ -868,7 +871,7 @@ export default function App() {
                                     disabled={index === orderedTools.length - 1}
                                     onClick={() => handleMoveTool(tool.id, 'later')}
                                     aria-label={`Move ${tool.name} later`}
-                                    className="w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
+                                    className="h-10 w-8 flex items-center justify-center rounded-lg border border-[#D8E1EF] dark:border-[#243658] bg-[#FBFDFF] dark:bg-[#15223B] text-vertex-700 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#1D2E4E] disabled:opacity-35 disabled:pointer-events-none shrink-0 transition-colors"
                                   >
                                     <ChevronRight className="h-4 w-4" />
                                   </motion.button>
@@ -893,7 +896,7 @@ export default function App() {
               ) : (
                 <section aria-label="Available agent links" className="space-y-5">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-fit">
+                    <div className="flex flex-wrap items-center gap-1 p-1 bg-[#E7EDF6] dark:bg-[#111B2E] border border-[#DCE4F1] dark:border-[#1D2B46] rounded-lg w-fit">
                       {availableCategories.map((cat) => {
                         const active = categoryFilter === cat;
                         return (
@@ -901,10 +904,10 @@ export default function App() {
                             key={cat}
                             type="button"
                             onClick={() => setCategoryFilter(cat)}
-                            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700 ${
                               active
-                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
-                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                                ? 'bg-[#FBFDFF] dark:bg-[#1E2E4E] text-vertex-700 dark:text-[#EFF4FC] shadow-xs'
+                                : 'text-slate-600 dark:text-slate-400 hover:text-vertex-700 dark:hover:text-slate-200'
                             }`}
                           >
                             {cat}
@@ -926,14 +929,14 @@ export default function App() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Filter tools (press /)"
                           aria-label="Filter available tools"
-                          className="w-full pl-9 pr-8 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                          className="w-full pl-9 pr-8 py-2 text-sm bg-[#FBFDFF] dark:bg-[#111B2E] text-[#172033] dark:text-[#EFF4FC] border border-[#DCE4F1] dark:border-[#1D2B46] rounded-lg focus:outline-none focus:ring-2 focus:ring-vertex-700 dark:focus:ring-[#6C8EDB]"
                         />
                         {searchQuery && (
                           <button
                             type="button"
                             onClick={() => setSearchQuery('')}
                             aria-label="Clear filter"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-vertex-700 dark:hover:text-slate-200"
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -941,7 +944,7 @@ export default function App() {
                       </div>
 
                       <div
-                        className="flex items-center gap-1 p-1 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shrink-0"
+                        className="flex items-center gap-1 p-1 bg-[#E7EDF6] dark:bg-[#111B2E] border border-[#DCE4F1] dark:border-[#1D2B46] rounded-lg shrink-0"
                         role="group"
                         aria-label="Layout view"
                       >
@@ -952,8 +955,8 @@ export default function App() {
                           aria-pressed={layout === 'cards'}
                           className={`p-1.5 rounded-md transition-colors ${
                             layout === 'cards'
-                              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                              ? 'bg-[#FBFDFF] dark:bg-[#1E2E4E] text-vertex-700 dark:text-[#EFF4FC] shadow-xs'
+                              : 'text-slate-500 dark:text-slate-400 hover:text-vertex-700 dark:hover:text-slate-200'
                           }`}
                         >
                           <LayoutGrid className="h-4 w-4" />
@@ -965,8 +968,8 @@ export default function App() {
                           aria-pressed={layout === 'table'}
                           className={`p-1.5 rounded-md transition-colors ${
                             layout === 'table'
-                              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                              ? 'bg-[#FBFDFF] dark:bg-[#1E2E4E] text-vertex-700 dark:text-[#EFF4FC] shadow-xs'
+                              : 'text-slate-500 dark:text-slate-400 hover:text-vertex-700 dark:hover:text-slate-200'
                           }`}
                         >
                           <Table2 className="h-4 w-4" />
@@ -976,15 +979,15 @@ export default function App() {
                   </div>
 
                   {visibleTools.length === 0 ? (
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center">
-                      <div className="mx-auto h-11 w-11 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mb-4">
+                    <div className="bg-[#FBFDFF] dark:bg-[#111B2E] border border-[#DFE6F2] dark:border-[#1D2B46] rounded-xl p-10 text-center">
+                      <div className="mx-auto h-11 w-11 rounded-lg bg-vertex-100 dark:bg-[#192846] text-vertex-700 dark:text-[#9EB8F5] flex items-center justify-center mb-4">
                         {activeSection === 'pinned' ? (
                           <Pin className="h-5 w-5" />
                         ) : (
                           <Search className="h-5 w-5" />
                         )}
                       </div>
-                      <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                      <h2 className="font-display text-base font-semibold text-[#172033] dark:text-[#EFF4FC]">
                         {activeSection === 'pinned' && !searchQuery && categoryFilter === 'All'
                           ? 'No pinned tools yet'
                           : 'No matching tools found'}
@@ -1001,7 +1004,7 @@ export default function App() {
                           setCategoryFilter('All');
                           setActiveSection('directory');
                         }}
-                        className="mt-5 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="mt-5 px-4 py-2 text-sm font-medium text-white bg-vertex-700 hover:bg-vertex-800 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         Show All Tools
                       </button>

@@ -69,11 +69,11 @@ export function ToolTable({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+    <div className="bg-[#FBFDFF] dark:bg-[#111B2E] border border-[#DFE6F2] dark:border-[#1D2B46] rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <tr className="border-b border-[#DFE6F2] dark:border-[#1D2B46] text-xs font-medium text-slate-500 dark:text-slate-400">
               <th className="py-3.5 px-5">Tool</th>
               <th className="py-3.5 px-4">Notice</th>
               <th className="py-3.5 px-4">Category</th>
@@ -83,7 +83,7 @@ export function ToolTable({
             </tr>
           </thead>
           <LayoutGroup id="tool-table-rows">
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <tbody className="divide-y divide-[#EDF2F9] dark:divide-[#1A263E] text-sm">
               {tools.map((tool, index) => {
                 const Icon = getToolIcon(tool.iconKey);
                 const isPinned = pinnedIds.includes(tool.id);
@@ -96,10 +96,10 @@ export function ToolTable({
                 const NoticeIcon = notice ? getNoticeIcon(notice.tone) : null;
                 const noticeTextClass =
                   notice?.tone === 'new'
-                    ? 'text-blue-700 dark:text-blue-400'
+                    ? 'text-vertex-700 dark:text-[#9EB8F5]'
                     : notice?.tone === 'updated'
                       ? 'text-amber-700 dark:text-amber-400'
-                      : 'text-emerald-700 dark:text-emerald-400';
+                      : 'text-teal-700 dark:text-teal-400';
 
                 return (
                   <motion.tr
@@ -113,12 +113,12 @@ export function ToolTable({
                     onDragEnd={onDragEnd}
                     className={`transition-colors duration-200 ${
                       isDragging
-                        ? 'bg-blue-50/80 dark:bg-blue-950/35 opacity-55'
+                        ? 'bg-vertex-100/75 dark:bg-[#192846]/55 opacity-55'
                         : isJustMoved
-                          ? 'bg-blue-50/90 dark:bg-blue-950/40'
+                          ? 'bg-vertex-100/85 dark:bg-[#192846]/70'
                           : isDropTarget
-                            ? 'bg-blue-50/70 dark:bg-blue-950/30'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'bg-vertex-100/70 dark:bg-[#192846]/50'
+                            : 'hover:bg-vertex-50/80 dark:hover:bg-[#15223B]/60'
                     }`}
                   >
                     <td className="py-3 px-5">
@@ -131,7 +131,7 @@ export function ToolTable({
                               animate={{opacity: 1, x: 0}}
                               exit={{opacity: 0, x: -4}}
                               transition={{duration: 0.16, ease: TACTILE_EASE}}
-                              className="font-mono text-xs font-semibold tabular-nums text-blue-700 dark:text-blue-400 shrink-0"
+                              className="font-mono text-xs font-semibold tabular-nums text-vertex-700 dark:text-[#9EB8F5] shrink-0"
                             >
                               {orderLabel}
                             </motion.span>
@@ -140,14 +140,14 @@ export function ToolTable({
                         <span
                           title="Drag row to reorder"
                           aria-hidden="true"
-                          className="text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 cursor-grab active:cursor-grabbing shrink-0 transition-colors"
+                          className="text-slate-400 dark:text-slate-500 hover:text-vertex-700 dark:hover:text-[#9EB8F5] cursor-grab active:cursor-grabbing shrink-0 transition-colors"
                         >
                           <GripVertical className="h-4 w-4" />
                         </span>
-                        <div className="h-8 w-8 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                        <div className="h-8 w-8 rounded-md bg-vertex-100 dark:bg-[#192846] text-vertex-700 dark:text-[#A3BDF5] flex items-center justify-center shrink-0">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <span className="font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                        <span className="font-medium text-[#172033] dark:text-[#EFF4FC] whitespace-nowrap">
                           {tool.name}
                         </span>
                       </div>
@@ -192,7 +192,7 @@ export function ToolTable({
                                 onClick={() => onMoveTool(tool.id, 'earlier')}
                                 aria-label={`Move ${tool.name} up`}
                                 title="Move up"
-                                className="h-9 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                                className="h-9 w-8 flex items-center justify-center rounded-lg border border-[#D8E1EF] dark:border-[#243658] text-vertex-700 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#192846] disabled:opacity-35 disabled:pointer-events-none transition-colors"
                               >
                                 <ArrowUp className="h-3.5 w-3.5" />
                               </motion.button>
@@ -203,7 +203,7 @@ export function ToolTable({
                                 onClick={() => onMoveTool(tool.id, 'later')}
                                 aria-label={`Move ${tool.name} down`}
                                 title="Move down"
-                                className="h-9 w-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                                className="h-9 w-8 flex items-center justify-center rounded-lg border border-[#D8E1EF] dark:border-[#243658] text-vertex-700 dark:text-slate-300 hover:bg-vertex-100 dark:hover:bg-[#192846] disabled:opacity-35 disabled:pointer-events-none transition-colors"
                               >
                                 <ArrowDown className="h-3.5 w-3.5" />
                               </motion.button>
@@ -215,10 +215,10 @@ export function ToolTable({
                           type="button"
                           onClick={() => handleCopy(tool)}
                           aria-label={`Copy URL for ${tool.name}`}
-                          className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors"
+                          className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-vertex-700 hover:bg-vertex-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-[#192846] transition-colors"
                         >
                           {copiedId === tool.id ? (
-                            <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                            <Check className="h-4 w-4 text-teal-700 dark:text-teal-400" />
                           ) : (
                             <Copy className="h-4 w-4" />
                           )}
@@ -230,8 +230,8 @@ export function ToolTable({
                           aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
                           className={`h-9 w-9 flex items-center justify-center rounded-lg transition-colors ${
                             isPinned
-                              ? 'text-blue-700 bg-blue-50 dark:text-blue-400 dark:bg-blue-950/60'
-                              : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800'
+                              ? 'text-vertex-700 bg-vertex-100 dark:text-[#9EB8F5] dark:bg-[#192846]'
+                              : 'text-slate-500 hover:text-vertex-700 hover:bg-vertex-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-[#192846]'
                           }`}
                         >
                           <Pin className="h-4 w-4" />
@@ -252,7 +252,7 @@ export function ToolTable({
                           type="button"
                           whileTap={{scale: 0.97}}
                           onClick={() => onPreview(tool)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-vertex-700 hover:bg-vertex-800 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] rounded-lg transition-colors whitespace-nowrap shrink-0"
                         >
                           <Monitor className="h-3.5 w-3.5" />
                           <span>Open Here</span>

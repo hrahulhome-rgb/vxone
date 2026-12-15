@@ -1,11 +1,30 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-vertex-50: #f3f6fa;
+  --color-vertex-100: #e8eef8;
+  --color-vertex-200: #d1dcf0;
+  --color-vertex-300: #aec1e4;
+  --color-vertex-400: #7f9cd5;
+  --color-vertex-500: #4c71be;
+  --color-vertex-600: #33529a;
+  --color-vertex-700: #23376b;
+  --color-vertex-800: #1b2b55;
+  --color-vertex-900: #131f3f;
+  --color-vertex-950: #0b1220;
+}
+
 @layer base {
   :root {
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   html {
@@ -30,4 +49,8 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.flag-pennant {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%);
 }
