@@ -69,9 +69,14 @@ export function Sidebar({
             onSelectSection('directory');
             onCloseMobile();
           }}
-          className="text-left font-display text-sm font-bold leading-snug tracking-tight text-slate-900 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded"
+          aria-label="Vertex One - Your One Stop Tool Launcher"
+          className="flex items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded"
         >
-          Vertex One - Your One Stop Tool Launcher
+          <img
+            src="./assets/aistudio/vertex-one-horizontal_9d9b7fae.png"
+            alt="Vertex One - Your One Stop Tool Launcher"
+            className="h-9 w-auto max-w-[198px] object-contain dark:brightness-0 dark:invert"
+          />
         </button>
         <div className="flex items-center shrink-0">
           <button

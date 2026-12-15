@@ -39,7 +39,7 @@ export default defineConfig(() => {
             fs.cpSync(distDir, docsDir, {
               recursive: true,
               force: true,
-              filter: (src) => !src.includes(`${path.sep}aistudio`),
+              filter: (src) => !path.basename(src).startsWith('image_'),
             });
             fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
           }
