@@ -28,7 +28,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
   {
     id: 'vertex-outlier-finder',
     name: 'Vertex Outlier Finder',
-    url: 'https://vertex-outlier-finder.netlify.app',
+    url: 'https://vertex-outlier-finder1.netlify.app',
     category: 'Analytics',
     description:
       'Identify performance anomalies, outlier metrics, and coaching opportunities across teams.',
