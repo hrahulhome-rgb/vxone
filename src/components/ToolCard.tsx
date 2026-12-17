@@ -6,7 +6,6 @@ import {
   GripVertical,
   Monitor,
   Pin,
-  Trash2,
 } from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {type DragEvent, useState} from 'react';
@@ -23,7 +22,6 @@ interface ToolCardProps {
   tool: AgentTool;
   positionIndex: number;
   isPinned: boolean;
-  isAdmin: boolean;
   launchCount: number;
   isArranging: boolean;
   canMoveEarlier: boolean;
@@ -33,7 +31,6 @@ interface ToolCardProps {
   isJustMoved: boolean;
   onTogglePin: (id: string) => void;
   onPreview: (tool: AgentTool) => void;
-  onDeleteCustom?: (id: string) => void;
   onMove: (direction: 'earlier' | 'later') => void;
   onDragStart: (e: DragEvent<HTMLElement>) => void;
   onDragOver: (e: DragEvent<HTMLElement>) => void;
@@ -45,7 +42,6 @@ export function ToolCard({
   tool,
   positionIndex,
   isPinned,
-  isAdmin,
   launchCount,
   isArranging,
   canMoveEarlier,
@@ -55,7 +51,6 @@ export function ToolCard({
   isJustMoved,
   onTogglePin,
   onPreview,
-  onDeleteCustom,
   onMove,
   onDragStart,
   onDragOver,
@@ -210,18 +205,6 @@ export function ToolCard({
               >
                 <Pin className="h-4 w-4" />
               </button>
-
-              {isAdmin && !tool.isDefault && onDeleteCustom && (
-                <button
-                  type="button"
-                  onClick={() => onDeleteCustom(tool.id)}
-                  title="Remove custom link"
-                  aria-label={`Remove ${tool.name}`}
-                  className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors focus-visible:outline-2 focus-visible:outline-vertex-700"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              )}
             </div>
           </div>
 

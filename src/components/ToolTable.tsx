@@ -6,7 +6,6 @@ import {
   GripVertical,
   Monitor,
   Pin,
-  Trash2,
 } from 'lucide-react';
 import {AnimatePresence, LayoutGroup, motion} from 'motion/react';
 import {type DragEvent, useState} from 'react';
@@ -22,7 +21,6 @@ import {
 interface ToolTableProps {
   tools: AgentTool[];
   pinnedIds: string[];
-  isAdmin: boolean;
   launchCounts: Record<string, number>;
   isArranging: boolean;
   draggedId: string | null;
@@ -30,7 +28,6 @@ interface ToolTableProps {
   justMovedId: string | null;
   onTogglePin: (id: string) => void;
   onPreview: (tool: AgentTool) => void;
-  onDeleteCustom?: (id: string) => void;
   onMoveTool: (id: string, direction: 'earlier' | 'later') => void;
   onDragStart: (e: DragEvent<HTMLElement>, id: string) => void;
   onDragOver: (e: DragEvent<HTMLTableRowElement>, id: string) => void;
@@ -41,7 +38,6 @@ interface ToolTableProps {
 export function ToolTable({
   tools,
   pinnedIds,
-  isAdmin,
   launchCounts,
   isArranging,
   draggedId,
@@ -49,7 +45,6 @@ export function ToolTable({
   justMovedId,
   onTogglePin,
   onPreview,
-  onDeleteCustom,
   onMoveTool,
   onDragStart,
   onDragOver,
@@ -236,17 +231,6 @@ export function ToolTable({
                         >
                           <Pin className="h-4 w-4" />
                         </button>
-
-                        {isAdmin && !tool.isDefault && onDeleteCustom && (
-                          <button
-                            type="button"
-                            onClick={() => onDeleteCustom(tool.id)}
-                            aria-label={`Remove ${tool.name}`}
-                            className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        )}
 
                         <motion.button
                           type="button"

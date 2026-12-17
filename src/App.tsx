@@ -4,13 +4,10 @@ import {
   ChevronRight,
   GripVertical,
   LayoutGrid,
-  Lock,
-  LogOut,
   Menu,
   Monitor,
   PanelLeftOpen,
   Pin,
-  Plus,
   RotateCcw,
   Search,
   Table2,
@@ -18,8 +15,6 @@ import {
 } from 'lucide-react';
 import {AnimatePresence, LayoutGroup, MotionConfig, motion} from 'motion/react';
 import {type DragEvent, useEffect, useMemo, useRef, useState} from 'react';
-import {AddToolModal, NewToolPayload} from './components/AddToolModal';
-import {AdminLoginModal} from './components/AdminLoginModal';
 import {EmbeddedWorkspace} from './components/EmbeddedWorkspace';
 import {RecentActivityList} from './components/RecentActivityList';
 import {Sidebar} from './components/Sidebar';
@@ -92,14 +87,6 @@ export default function App() {
   const [isEmbeddedVisible, setIsEmbeddedVisible] = useState(false);
   const [frameKeys, setFrameKeys] = useState<Record<string, number>>({});
 
-  const [adminToken, setAdminToken] = useState<string | null>(null);
-  const [adminEmail, setAdminEmail] = useState<string>(
-    'rahul.hajong@vertexgroupofcompanies.com'
-  );
-  const [needsAdminSetup, setNeedsAdminSetup] = useState<boolean>(false);
-  const [backendAvailable, setBackendAvailable] = useState<boolean>(true);
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState<boolean>(() =>
     readJsonStorage<boolean>(STORAGE_KEYS.SIDEBAR_HIDDEN, false)
@@ -137,36 +124,11 @@ export default function App() {
     [orderedTools, activeEmbeddedId]
   );
 
-  const isAdmin = Boolean(adminToken);
-
   useEffect(() => {
     let cancelled = false;
-    async function bootstrapFromServer() {
+    async function loadCustomTools() {
       try {
-        const [authRes, toolsRes] = await Promise.all([
-          fetch('/api/auth/status'),
-          fetch('/api/tools'),
-        ]);
-        if (!cancelled) {
-          const authIsJson =
-            authRes.ok &&
-            (authRes.headers.get('content-type') || '').includes('application/json');
-          if (authIsJson) {
-            setBackendAvailable(true);
-            const authData = (await authRes.json()) as {
-              needsSetup?: boolean;
-              adminEmail?: string;
-            };
-            if (typeof authData.needsSetup === 'boolean') {
-              setNeedsAdminSetup(authData.needsSetup);
-            }
-            if (authData.adminEmail) {
-              setAdminEmail(authData.adminEmail);
-            }
-          } else {
-            setBackendAvailable(false);
-          }
-        }
+        const toolsRes = await fetch('/api/tools');
         if (
           !cancelled &&
           toolsRes.ok &&
@@ -178,12 +140,10 @@ export default function App() {
           }
         }
       } catch {
-        if (!cancelled) {
-          setBackendAvailable(false);
-        }
+        // Static hosting (e.g. GitHub Pages) runs with built-in tools only.
       }
     }
-    bootstrapFromServer();
+    loadCustomTools();
     return () => {
       cancelled = true;
     };
@@ -253,29 +213,17 @@ export default function App() {
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
-      if (
-        event.key === '/' &&
-        !isTyping &&
-        !isAddModalOpen &&
-        !isLoginModalOpen &&
-        !isEmbeddedVisible
-      ) {
+      if (event.key === '/' && !isTyping && !isEmbeddedVisible) {
         event.preventDefault();
         searchInputRef.current?.focus();
-      } else if (event.key === 'Escape') {
-        if (isLoginModalOpen) {
-          setIsLoginModalOpen(false);
-        } else if (isAddModalOpen) {
-          setIsAddModalOpen(false);
-        } else if (isEmbeddedVisible) {
-          setIsEmbeddedVisible(false);
-        }
+      } else if (event.key === 'Escape' && isEmbeddedVisible) {
+        setIsEmbeddedVisible(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isAddModalOpen, isLoginModalOpen, isEmbeddedVisible]);
+  }, [isEmbeddedVisible]);
 
   const recordLaunch = (tool: AgentTool, mode: 'new-tab' | 'embedded') => {
     const nextRecord: LaunchRecord = {
@@ -407,71 +355,6 @@ export default function App() {
     setDragOverToolId(null);
   };
 
-  const handleAddCustomTool = async (payload: NewToolPayload) => {
-    if (!adminToken) {
-      setIsLoginModalOpen(true);
-      throw new Error('Admin sign-in is required.');
-    }
-
-    const response = await fetch('/api/tools', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = (await response.json()) as {tool?: AgentTool; error?: string};
-    if (response.status === 401) {
-      setAdminToken(null);
-      setIsAddModalOpen(false);
-      setIsLoginModalOpen(true);
-      throw new Error('Admin session expired. Please sign in again.');
-    }
-    if (!response.ok || !data.tool) {
-      throw new Error(data.error || 'Failed to save link.');
-    }
-
-    const savedTool = data.tool;
-    setCustomTools((prev) => [...prev, savedTool]);
-    setPinnedIds((prev) => [...prev, savedTool.id]);
-    setActiveSection('directory');
-    setCategoryFilter('All');
-  };
-
-  const handleDeleteCustomTool = async (id: string) => {
-    if (!adminToken) {
-      setIsLoginModalOpen(true);
-      return;
-    }
-
-    try {
-      const response = await fetch(`/api/tools/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${adminToken}`,
-        },
-      });
-      if (response.status === 401) {
-        setAdminToken(null);
-        setIsLoginModalOpen(true);
-        return;
-      }
-      if (!response.ok) return;
-
-      setCustomTools((prev) => prev.filter((item) => item.id !== id));
-      setPinnedIds((prev) => prev.filter((item) => item !== id));
-      setOpenedToolIds((prev) => prev.filter((item) => item !== id));
-      if (activeEmbeddedId === id) {
-        setIsEmbeddedVisible(false);
-        setActiveEmbeddedId(null);
-      }
-    } catch {
-      // Ignore network errors
-    }
-  };
-
   const launchCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const item of history) {
@@ -582,39 +465,6 @@ export default function App() {
                   {breadcrumbLabel}
                 </span>
               </nav>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              {isAdmin ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setIsAddModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-vertex-700 hover:bg-vertex-800 dark:bg-[#324E96] dark:hover:bg-[#3E5FB3] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vertex-700"
-                  >
-                    <Plus className="h-4 w-4 shrink-0" />
-                    <span>Add Link</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAdminToken(null)}
-                    title={`Signed in as ${adminEmail}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
-                  >
-                    <LogOut className="h-3.5 w-3.5 shrink-0" />
-                    <span>Sign Out</span>
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-vertex-700 dark:text-slate-200 bg-vertex-100 hover:bg-vertex-200/70 dark:bg-[#17243F] dark:hover:bg-[#1F3154] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-vertex-700"
-                >
-                  <Lock className="h-3.5 w-3.5 shrink-0" />
-                  <span>Admin Login</span>
-                </button>
-              )}
             </div>
           </header>
         )}
@@ -1017,7 +867,6 @@ export default function App() {
                             tool={tool}
                             positionIndex={index}
                             isPinned={pinnedIds.includes(tool.id)}
-                            isAdmin={isAdmin}
                             launchCount={launchCounts[tool.id] || 0}
                             isArranging={isArranging}
                             canMoveEarlier={index > 0}
@@ -1029,7 +878,6 @@ export default function App() {
                             isJustMoved={justMovedId === tool.id}
                             onTogglePin={handleTogglePin}
                             onPreview={handleOpenEmbedded}
-                            onDeleteCustom={handleDeleteCustomTool}
                             onMove={(dir) => handleMoveTool(tool.id, dir)}
                             onDragStart={(e) => handleDragStartTool(e, tool.id)}
                             onDragOver={(e) => handleDragOverTool(e, tool.id)}
@@ -1043,7 +891,6 @@ export default function App() {
                     <ToolTable
                       tools={visibleTools}
                       pinnedIds={pinnedIds}
-                      isAdmin={isAdmin}
                       launchCounts={launchCounts}
                       isArranging={isArranging}
                       draggedId={draggedToolId}
@@ -1051,7 +898,6 @@ export default function App() {
                       justMovedId={justMovedId}
                       onTogglePin={handleTogglePin}
                       onPreview={handleOpenEmbedded}
-                      onDeleteCustom={handleDeleteCustomTool}
                       onMoveTool={handleMoveTool}
                       onDragStart={handleDragStartTool}
                       onDragOver={handleDragOverTool}
@@ -1064,28 +910,20 @@ export default function App() {
             </div>
           )}
         </main>
+
+        {!isEmbeddedVisible && (
+          <footer className="border-t border-[#DFE6F2] dark:border-[#1D2B46] bg-[#F9FBFE]/80 dark:bg-[#0E1728]/80 px-4 sm:px-8 py-4">
+            <div className="max-w-7xl mx-auto flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>
+                Powered and maintained by{' '}
+                <strong className="font-semibold text-vertex-700 dark:text-[#9EB8F5]">
+                  Vertex One
+                </strong>
+              </span>
+            </div>
+          </footer>
+        )}
       </div>
-
-      {isLoginModalOpen && (
-        <AdminLoginModal
-          adminEmail={adminEmail}
-          needsSetup={needsAdminSetup}
-          backendAvailable={backendAvailable}
-          onClose={() => setIsLoginModalOpen(false)}
-          onAuthenticated={(token, email) => {
-            setAdminToken(token);
-            setAdminEmail(email);
-            setNeedsAdminSetup(false);
-          }}
-        />
-      )}
-
-      {isAddModalOpen && isAdmin && (
-        <AddToolModal
-          onClose={() => setIsAddModalOpen(false)}
-          onAdd={handleAddCustomTool}
-        />
-      )}
     </div>
     </MotionConfig>
   );
