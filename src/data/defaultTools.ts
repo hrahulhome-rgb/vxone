@@ -40,7 +40,7 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
   {
     id: 'canned-responses',
     name: 'Canned Responses',
-    url: 'https://cd-canned-responses.netlify.app',
+    url: 'https://canned-response.netlify.app',
     category: 'Support',
     description:
       'Browse and copy approved customer delight response templates for faster ticket handling.',
@@ -59,18 +59,6 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     buttonLabel: 'Open Here',
     statusLabel: 'Now Live',
     iconKey: 'book-open',
-    isDefault: true,
-  },
-  {
-    id: 'rebuttal-sheet',
-    name: 'Rebuttal Sheet',
-    url: 'https://docs.google.com/spreadsheets/d/1erjLiHkRNi4BnlaCT0417FRcMDrq1pnWWobIazN4o-k/edit?gid=1489307229#gid=1489307229',
-    category: 'Audit & QA',
-    description:
-      'Review and submit QA audit rebuttals and calibration feedback in the shared tracker.',
-    buttonLabel: 'Open Here',
-    statusLabel: 'Now Live',
-    iconKey: 'file-spreadsheet',
     isDefault: true,
   },
   {

@@ -67,7 +67,6 @@ export default function App() {
       'vertex-outlier-finder',
       'canned-responses',
       'cd-issues-handbook',
-      'rebuttal-sheet',
       'roster-attendance-desk',
     ])
   );
