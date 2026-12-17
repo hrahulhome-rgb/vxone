@@ -12,7 +12,6 @@ import {type DragEvent, useState} from 'react';
 import {AgentTool} from '../types/tools';
 import {REORDER_SPRING, TACTILE_EASE} from '../utils/motion';
 import {
-  extractDomain,
   getNoticeIcon,
   getToolIcon,
   getToolNotice,
@@ -59,7 +58,6 @@ export function ToolCard({
 }: ToolCardProps) {
   const [copied, setCopied] = useState(false);
   const Icon = getToolIcon(tool.iconKey);
-  const domain = extractDomain(tool.url);
   const orderLabel = String(positionIndex + 1).padStart(2, '0');
   const notice = getToolNotice(tool);
   const NoticeIcon = notice ? getNoticeIcon(notice.tone) : null;
@@ -154,10 +152,6 @@ export function ToolCard({
                     )}
                   </AnimatePresence>
                   <span className="shrink-0">{tool.category}</span>
-                  <span aria-hidden="true" className="shrink-0">
-                    ·
-                  </span>
-                  <span className="font-mono truncate min-w-0">{domain}</span>
                 </div>
                 <h2
                   className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#172033] dark:text-[#EFF4FC] leading-snug break-words"
@@ -212,10 +206,7 @@ export function ToolCard({
             {tool.description}
           </p>
 
-          <div className="mt-4 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 min-w-0">
-            <span className="font-mono truncate min-w-0 flex-1" title={tool.url}>
-              {tool.url}
-            </span>
+          <div className="mt-4 flex items-center justify-end text-xs text-slate-500 dark:text-slate-400">
             <span className="tabular-nums shrink-0 whitespace-nowrap">
               {launchCount === 0
                 ? 'Not opened yet'

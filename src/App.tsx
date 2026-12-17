@@ -61,7 +61,6 @@ export default function App() {
       'login-exception-tracker',
       'vertex-outlier-finder',
       'canned-responses',
-      'cd-issues-handbook',
       'roster-attendance-desk',
     ])
   );

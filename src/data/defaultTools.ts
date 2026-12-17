@@ -50,18 +50,6 @@ export const DEFAULT_AGENT_TOOLS: AgentTool[] = [
     isDefault: true,
   },
   {
-    id: 'cd-issues-handbook',
-    name: 'Customer Delight Issues Handbook 2.0',
-    url: 'https://cd-issues-logs.netlify.app/',
-    category: 'Support',
-    description:
-      'Reference documented customer delight issue workflows, escalation paths, and resolution steps.',
-    buttonLabel: 'Open Here',
-    statusLabel: 'Now Live',
-    iconKey: 'book-open',
-    isDefault: true,
-  },
-  {
     id: 'roster-attendance-desk',
     name: 'Roster & Attendance Desk',
     url: 'https://vxrosterdesk.netlify.app/',

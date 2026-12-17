@@ -1,6 +1,6 @@
 import {Clock, Monitor, Trash2} from 'lucide-react';
 import {LaunchRecord} from '../types/tools';
-import {extractDomain, formatLaunchTime} from '../utils/url';
+import {formatLaunchTime} from '../utils/url';
 
 interface RecentActivityListProps {
   records: LaunchRecord[];
@@ -64,7 +64,6 @@ export function RecentActivityList({
           <thead>
             <tr className="border-b border-[#DFE6F2] dark:border-[#1D2B46] text-xs font-medium text-slate-500 dark:text-slate-400">
               <th className="py-3 px-5">Tool</th>
-              <th className="py-3 px-4">Domain</th>
               <th className="py-3 px-4">Timestamp</th>
               <th className="py-3 px-5 text-right">Reopen</th>
             </tr>
@@ -77,9 +76,6 @@ export function RecentActivityList({
               >
                 <td className="py-3 px-5 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                   {rec.toolName}
-                </td>
-                <td className="py-3 px-4 font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                  {extractDomain(rec.url)}
                 </td>
                 <td className="py-3 px-4 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
                   {formatLaunchTime(rec.timestamp)}

@@ -12,7 +12,6 @@ import {type DragEvent, useState} from 'react';
 import {AgentTool} from '../types/tools';
 import {REORDER_SPRING, TACTILE_EASE} from '../utils/motion';
 import {
-  extractDomain,
   getNoticeIcon,
   getToolIcon,
   getToolNotice,
@@ -72,7 +71,6 @@ export function ToolTable({
               <th className="py-3.5 px-5">Tool</th>
               <th className="py-3.5 px-4">Notice</th>
               <th className="py-3.5 px-4">Category</th>
-              <th className="py-3.5 px-4">URL</th>
               <th className="py-3.5 px-4 text-right">Opens</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
@@ -161,9 +159,6 @@ export function ToolTable({
                     </td>
                     <td className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
                       {tool.category}
-                    </td>
-                    <td className="py-3 px-4 font-mono text-xs text-slate-500 dark:text-slate-400 max-w-[240px] truncate">
-                      {extractDomain(tool.url)}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
                       {count}
